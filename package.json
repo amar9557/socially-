@@ -1,0 +1,1 @@
+{"name":"smm-panel","version":"3.0.0","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=22.13"},"dependencies":{"express":"^4.21.2"}}
