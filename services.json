@@ -1,0 +1,23 @@
+[
+  {"serviceId": "1001", "providerServiceId":"2197", "serviceName": "YouTube Views Basic", "platform": "YouTube", "service": "Views", "plan": "Basic", "days": 30, "price": 100,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1002", "providerServiceId":"109", "serviceName": "YouTube Views Standard", "platform": "YouTube", "service": "Views", "plan": "Standard", "days": 90, "price": 150,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1003", "providerServiceId":"79", "serviceName": "YouTube Views Premium", "platform": "YouTube", "service": "Views", "plan": "Premium", "days": 365, "price": 200,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1004", "providerServiceId":"713", "serviceName": "youtube views ultra premium", "platform": "youtube", "service":"Views", "plan": "ultra premium", "days": "lifetime", "price":"400","deliveryTime": "2-3 days to start"},
+  {"serviceId": "1005", "providerServiceId":"3297","serviceName":"YouTube Likes Basic", "platform": "YouTube", "service": "Likes", "plan": "Basic", "days": 30, "price": 150,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1006", "providerServiceId":"1191", "serviceName": "YouTube Likes Standard", "platform": "YouTube", "service": "Likes", "plan": "Standard", "days": 90, "price": 225,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1007", "providerServiceId":"320","serviceName": "YouTube Likes Premium", "platform": "YouTube", "service": "Likes", "plan": "Premium", "days": 365, "price": 300,"deliveryTime": "2-10 days to start"},
+  {"serviceId": "1008", "providerServiceId":"3529","serviceName": "YouTube Comments Basic", "platform": "YouTube", "service": "Comments", "plan": "Basic", "days": 30, "price": 300,"deliveryTime": "not enough data"},      
+  {"serviceId": "1009", "providerServiceId":"720", "serviceName": "YouTube Subscribers Basic", "platform": "YouTube", "service": "Subscribers", "plan": "Basic", "days": 30, "price": 300,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1010", "providerServiceId":"742", "serviceName": "YouTube Subscribers Standard", "platform": "YouTube", "service": "Subscribers", "plan": "Standard", "days": 90, "price": 600,"deliveryTime": "not enough data"},
+  {"serviceId": "1011", "providerServiceId":"743", "serviceName": "YouTube Subscribers Premium", "platform": "YouTube", "service": "Subscribers", "plan": "Premium", "days": 365, "price": 800,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1012", "providerServiceId":"292", "serviceName": "Instagram Views Basic", "platform": "Instagram", "service": "Views", "plan": "Basic",  "price": 50,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1013", "providerServiceId":"2090","serviceName": "Instagram Views Standard", "platform": "Instagram", "service": "Views", "plan": "Standard", "price": 75,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1014", "providerServiceId":"299","serviceName": "Instagram Views Premium", "platform": "Instagram", "service": "Views", "plan": "Premium",  "price": 100,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1015", "providerServiceId":"3978","serviceName": "Instagram Likes Basic", "platform": "Instagram", "service": "Likes", "plan": "Basic", "days": 30, "price": 150,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1016", "providerServiceId":"3175", "serviceName": "Instagram Likes Premium", "platform": "Instagram", "service": "Likes", "plan": "Premium", "days": 365, "price": 300,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1017", "providerServiceId":"1206","serviceName": "Instagram Shares Premium", "platform": "Instagram", "service": "Shares", "plan": "Premium", "days": 365, "price": 400,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1018", "providerServiceId":"1792", "serviceName": "Instagram Comments Premium", "platform": "Instagram", "service": "Comments", "plan": "Premium", "days": 365, "price": 1000,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1019", "providerServiceId":"3987","serviceName": "Instagram Followers Basic", "platform": "Instagram", "service": "Followers", "plan": "Basic", "days": 30, "price": 300, "deliveryTime": "2-3 days to start"},
+  {"serviceId": "1020", "providerServiceId":"3506","serviceName": "Instagram Followers Standard", "platform": "Instagram", "service": "Followers", "plan": "Standard", "days": 90, "price": 450,"deliveryTime": "2-3 days to start"},
+  {"serviceId": "1021", "providerServiceId":"3329","serviceName": "Instagram Followers Premium", "platform": "Instagram", "service": "Followers", "plan": "Premium", "days": 365, "price": 600,"deliveryTime": "2-3 days to start"}
+]

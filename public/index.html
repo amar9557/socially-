@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Socially</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(circle at 0 0,#0b2a30,transparent 55%),radial-gradient(circle at 100% 20%,#1b1140,transparent 60%),#070918;color:#eef0ff;font:15px/1.5 system-ui,sans-serif;min-height:100vh}
+main,#auth,header{max-width:900px;margin:12px auto;padding:0 14px}#auth{max-width:420px}
+header{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700}
+nav{display:flex;gap:18px;overflow-x:auto;padding:12px 0}a{color:#eef0ff;text-decoration:none}
+section,.card{background:#161a38;border:1px solid #2c3160;border-radius:16px;padding:16px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}b.n{display:block;font-size:28px;color:#5eead4}
+input,select{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:1px solid #2c3160;background:#0b0d22;color:inherit}
+button{padding:9px 14px;margin:3px 0;border:0;border-radius:10px;background:linear-gradient(90deg,#2dd4bf,#60a5fa,#d946ef);color:#08081a;font-weight:700;cursor:pointer}
+details{border-left:2px solid #2c3160;padding-left:12px;margin:8px 0}summary{cursor:pointer;font-weight:700;padding:5px 0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #2c3160;white-space:nowrap}
+.warn{background:#fff8e6;color:#6b4a00;border-radius:12px;padding:12px}img{max-width:220px;border-radius:12px;background:#fff}
+#msg{position:fixed;bottom:14px;left:14px;right:14px;max-width:460px;margin:auto;background:#fff8e6;color:#5c4400;padding:12px;border-radius:10px}
+footer{text-align:center;color:#9aa0c8;padding:16px}
+</style></head><body>
+<header><span>socially.</span><a href="#" id="out" hidden>Log out</a></header>
+<div id="auth" hidden><section><h2 id="at">Log in</h2><form id="af"><input id="nm" placeholder="Name" hidden><input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password (8+ characters)" minlength="8" required><button id="go">Log in</button></form><p><a href="#" id="sw">Create an account</a></p></section></div>
+<main id="app" hidden><nav><a href="#top">Overview</a><a href="#wallet">Add Funds</a><a href="#services">Services</a><a href="#orders">My Orders</a><a href="#admin" id="al">Admin</a></nav>
+<h1 id="top">Welcome back, <span id="who"></span>.</h1>
+<div class="g"><div class="card">Wallet balance<b class="n" id="bal"></b></div><div class="card">Orders<b class="n" id="cnt"></b></div><div class="card">Pending payments<b class="n" id="pen"></b></div></div>
+<section><h2>Random quote (API example)</h2><p id="qt">Press the button.</p><button id="qb">New quote</button></section>
+<section id="wallet"><h2>Add Funds</h2><p class="warn">Payments are checked manually by the admin at 8:00 PM IST. Your wallet is credited after approval. Do not submit the same payment twice.</p>
+<img src="/qr.png" alt="UPI QR code" onerror="this.hidden=true"><p>UPI ID: <b id="upi"></b></p>
+<form id="ff"><input id="amt" type="number" min="100" value="100" aria-label="Amount"><input id="utr" placeholder="UPI UTR / Transaction ID" required><button>Submit request</button></form><div class="scroll" id="myf"></div></section>
+<section id="services"><h2>Choose a service</h2><p>Paste your link, then pick a plan. Results are not guaranteed.</p><input id="link" type="url" placeholder="https://link to your video, post or profile"><div id="list"></div></section>
+<section id="orders"><h2>Orders</h2><div class="scroll" id="ot"></div></section>
+<section id="admin"><h2>Platform overview</h2><p>Customers: <b id="cus"></b></p><h3>Add Funds requests</h3><div class="scroll" id="rt"></div><h3>All orders</h3><div class="scroll" id="ao"></div></section>
+</main><footer>© 2026 Socially. Developed by Amar and Mayank</footer><div id="msg" role="status" hidden></div>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let reg=false,built=false,t;
+function say(m){$('msg').textContent=m;$('msg').hidden=false;clearTimeout(t);t=setTimeout(()=>$('msg').hidden=true,3500)}
+async function call(u,body){const r=await fetch(u,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw Object.assign(new Error(d.error),{status:r.status});return d}
+const table=(h,r)=>r.length?'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>':'<p>Nothing yet.</p>';
+const folder=(n,b)=>'<details><summary>📁 '+n+'</summary>'+b+'</details>';
+const group=(a,k)=>a.reduce((o,x)=>((o[x[k]]||=[]).push(x),o),{});
+async function load(){
+  let d;try{d=await call('/api/me')}catch(e){$('auth').hidden=false;$('app').hidden=$('out').hidden=true;if(e.status!==401)say(e.message);return}
+  const admin=d.user.role==='admin';$('auth').hidden=true;$('app').hidden=$('out').hidden=false;$('admin').hidden=$('al').hidden=!admin;
+  $('who').textContent=d.user.name;$('bal').textContent='₹'+d.user.bal;$('cnt').textContent=d.orders.length;$('pen').textContent=d.funds.filter(f=>f.status==='Pending').length;$('upi').textContent=d.upi||'not set';$('cus').textContent=d.customers;
+  if(!built){built=true;$('list').innerHTML=Object.entries(group(d.plans,'platform')).map(([p,a])=>folder(p,Object.entries(group(a,'service')).map(([s,l])=>folder(s,'<div class="g">'+l.map(x=>'<div class="card"><b>'+esc(x.serviceName)+'</b><p>ID: '+esc(x.serviceId)+'<br>₹'+x.price+' / 1,000<br>'+x.days+' day campaign</p><select id="q'+x.id+'" aria-label="Quantity">'+[1,2,5,10].map(k=>'<option value="'+k+'">'+k+',000</option>').join('')+'</select><button data-buy="'+x.id+'">Place order</button></div>').join('')+'</div>')).join(''))).join('')}
+  const btn=(type,id,yes,no)=>'<button data-'+type+'="'+id+'" data-v="1">'+yes+'</button> <button data-'+type+'="'+id+'" data-v="0">'+no+'</button>';
+  $('myf').innerHTML=table(['Amount','UTR','Status'],d.funds.map(f=>['₹'+f.amt,esc(f.utr),f.status]));
+  $('ot').innerHTML=table(['Service','Qty','Total','Status'],d.orders.map(o=>[esc(o.name),o.qty,'₹'+o.total,o.status]));
+  if(admin){$('rt').innerHTML=table(['Customer','Amount','UTR','Status','Action'],d.funds.map(f=>[esc(f.email),'₹'+f.amt,esc(f.utr),f.status,f.status==='Pending'?btn('fund',f.id,'Approve','Reject'):'']));
+    $('ao').innerHTML=table(['Customer','Service','Qty','Link','Status','Action'],d.orders.map(o=>[esc(o.email),esc(o.name),o.qty,'<a href="'+esc(o.link)+'" target="_blank" rel="noopener noreferrer">Open</a>',o.status,o.status==='Pending'?btn('ord',o.id,'Complete','Refund'):'']))}
+}
+const run=async(u,b,ok)=>{try{await call(u,b);if(ok)say(ok);await load();return true}catch(e){say(e.message)}};
+$('sw').onclick=e=>{e.preventDefault();reg=!reg;$('nm').hidden=!reg;$('at').textContent=$('go').textContent=reg?'Register':'Log in';$('sw').textContent=reg?'I already have an account':'Create an account'};
+$('af').onsubmit=async e=>{e.preventDefault();if(await run('/api/'+(reg?'register':'login'),{name:$('nm').value,email:$('em').value,password:$('pw').value}))$('pw').value=''};
+$('ff').onsubmit=async e=>{e.preventDefault();if(await run('/api/funds',{amount:Number($('amt').value),utr:$('utr').value},'Request submitted.'))$('utr').value=''};
+$('out').onclick=async e=>{e.preventDefault();await run('/api/logout',{})};
+document.addEventListener('click',e=>{const d=e.target.dataset;
+  if(d.buy)run('/api/order',{plan:Number(d.buy),thousands:Number($('q'+d.buy).value),link:$('link').value},'Order placed.');
+  if(d.fund)run('/api/admin/fund',{id:d.fund,approve:d.v==='1'});
+  if(d.ord)run('/api/admin/order',{id:d.ord,complete:d.v==='1'})});
+// Browser apne server se poochta hai
+$('qb').onclick=async()=>{try{const d=await call('/api/quote');$('qt').textContent=d.quote+' ('+d.author+')'}catch(e){say(e.message)}};
+load();
+</script></body></html>
