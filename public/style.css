@@ -1,8 +1,0 @@
-:root{color-scheme:light dark}
-body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:16px;line-height:1.5}
-header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-form{border:1px solid #8886;border-radius:10px;padding:14px;margin:14px 0;display:grid;gap:8px}
-[hidden]{display:none!important}
-input,select,button{font:inherit;padding:8px;border-radius:6px;border:1px solid #8888}
-button{cursor:pointer;background:#2457d6;color:#fff;border:0}
-#msg{font-weight:600}li{margin:8px 0;overflow-wrap:anywhere}
